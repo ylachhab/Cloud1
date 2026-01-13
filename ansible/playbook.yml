@@ -1,5 +1,4 @@
 ---
-
 - name: Create DigitalOcean Droplet
   hosts: localhost
   connection: local
@@ -8,7 +7,6 @@
   roles:
     - droplet
 
-  
 - name: Deploy Inception to Cloud Servers
   hosts: cloud_server
 
@@ -17,11 +15,10 @@
     - common
     - mariadb
     - wordpress
-    - nginx 
+    - nginx
     - systemd
-  
+
   post_tasks:
     - name: Display deployment info
       debug:
         msg: "WordPress deployed to https://{{ ansible_host }}"
-
